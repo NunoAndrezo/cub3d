@@ -6,7 +6,7 @@
 /*   By: nneves-a <nneves-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 13:08:15 by nuno              #+#    #+#             */
-/*   Updated: 2026/01/06 18:01:26 by nneves-a         ###   ########.fr       */
+/*   Updated: 2026/01/06 19:09:23 by nneves-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,20 @@ void	start_gaming(t_game *game)
 	mlx_loop(game->mlx_struct);
 }
 
+/**@brief Main loop function called by mlx_loop_hook.
+ *	This function updates the game state and renders each frame.
+ *Delta Time (The "Speed Governor")
+Measure: It checks the clock to see how many 
+milliseconds passed since the last frame (elapsed).
+Smooth: It saves that time as delta_time so your 
+player moves the same speed on a slow laptop or a fast PC.
+Nap: usleep forces the computer to "wait" if it 
+finishes the math too fast.
+Goal: This keeps the game locked at a steady 60 FPS
+so it doesn't run like it's on 2x fast-forward.
+ * @param game Pointer to the game structure.
+ * @return int Always returns 0.
+ */
 int	main_loop(t_game *game)
 {
 	uint64_t		frame_start;

@@ -6,7 +6,7 @@
 /*   By: nneves-a <nneves-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 13:07:22 by nuno              #+#    #+#             */
-/*   Updated: 2026/01/06 15:38:55 by nneves-a         ###   ########.fr       */
+/*   Updated: 2026/01/06 19:16:43 by nneves-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,18 @@ static void	change_player_mov_helper(t_game *game, float *nx,
 				float *ny, float displacement);
 static bool	check_diagonally_strafing(t_game *game);
 
+/**@brief Changes the player's rotation based on input flags and delta time.
+ * Normalize Speed: It converts your rotation speed into "degrees per second"
+so you turn at the same speed regardless of your FPS.
+Apply Delta: It multiplies that speed by delta_time to keep
+the movement butter-smooth.
+Update Angle: If pressing Left/Right, it adds or subtracts
+from your player_angle.
+Loop the Circle: If the angle goes above 360∘ or below 0∘,
+it resets it so the math doesn't break.
+Recalculate: It updates your Delta X and Y (your "forward" arrows)
+immediately so your next step goes in the new direction.
+ */
 void	change_player_rot(t_game *game)
 {
 	float		dt_seconds;
@@ -57,6 +69,11 @@ static void	change_player_rot_helper(t_game *game, float *rot_delta_deg)
 	}
 }
 
+/**@brief Changes the player's movement based on input flags and delta time.
+ * Normalize Speed: It converts your movement speed into "tiles per second"
+Distance Calculation: It calculates how far you should move (displacement)
+by multiplying your speed by delta_time for consistent movement on any PC.
+*/
 void	change_player_mov(t_game *game)
 {
 	float		nx;

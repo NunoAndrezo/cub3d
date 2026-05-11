@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   initiate_game.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
+/*   By: nneves-a <nneves-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 13:07:25 by nuno              #+#    #+#             */
-/*   Updated: 2026/01/06 03:20:11 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/01/06 19:05:28 by nneves-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,16 @@ static void	initiate_image_buffer(t_game *game)
 	draw_map_to_image(game, &game->bg_image);
 }
 
+//Player delta" can refer to Delta Time (Δt)
+//in game development, the time between frames for consistent movement
+/* Think of Delta X and Delta Y as a "step" size for your character.
+The Problem: The computer knows you are facing an angle (like 90∘),
+but it doesn't
+know how many cm left or forward that actually is.
+The Math: cosf and sinf turn that angle into a value between -1 and 1.
+The Result: It creates a "heading vector." If you press "W", the game adds
+these tiny Delta values to your position to move you smoothly in the exact
+direction you are facing. */
 static void	initiate_player(t_game *game)
 {
 	ft_bzero(&game->player, sizeof(t_player));
@@ -95,6 +105,6 @@ static void	initiate_player(t_game *game)
 			deg_to_rad(game->player.player_angle));
 	game->player.player_delta_y = -sinf(
 			deg_to_rad(game->player.player_angle));
-	game->player.fov_degrees = 45.0f;
-	game->ray.num_rays = 10;
+	game->player.fov_degrees = 60.0f;
+	game->ray.num_rays = 20;
 }
